@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMK System Architect | Lee Sun-woo</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Fallback for broken images */
+        img { background-color: #111; min-height: 200px; }
+    </style>
+</head>
+<body class="strict-bw">
+    <header>
+        <nav>
+            <div class="logo">AMK ARCHITECT</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#profile">Architect</a></li>
+                <li><a href="#tech-stack">Tech Stack</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="board_v2.html" style="font-weight: 800; color: var(--amk-blue);">Board</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home: NEW CINEMATIC VIDEO HERO (Samsung Vibe) -->
+        <section id="home" class="hero-cinematic overflow-hidden">
+            <div class="hero-bg">
+                <video autoplay muted loop playsinline id="hero-video">
+                    <source src="https://cdn.pixabay.com/video/2021/09/11/88223-606079076_large.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="container hero-content" data-animate="fade-up">
+                <div class="hero-text-box">
+                    <span class="hero-badge">MATERIALIZING THE FUTURE</span>
+                    <h1 class="hero-title" id="typing-slogan"></h1>
+                    <p class="hero-desc">논리와 지능을 바탕으로 차세대 반도체 자동화의 비전을 설계합니다.</p>
+                    <div class="hero-btns">
+                        <a href="#profile" class="btn primary-btn">Architecture</a>
+                        <a href="contact.html" class="btn secondary-btn">SEND EMAIL</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section-padding apple-dark-bg">
+            <div class="container">
+                <h2 class="section-title" data-animate="fade-up">THE ARCHITECT</h2>
+                <div class="profile-layout" data-animate="fade-up">
+                    <div class="profile-img-container reveal-box">
+                        <img src="https://images.pexels.com/photos/2582937/pexels-photo-2582937.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Cyber Tech" class="grayscale-img">
+                    </div>
+                    <div class="profile-info">
+                        <h3 class="profile-name">이선우 <small>Lee Sun-woo</small></h3>
+                        <p class="profile-title">동양미래대학교 로봇소프트웨어과 2학년</p>
+                        <ul class="spec-list">
+                            <li>
+                                <strong>동양미래대 부트캠프</strong>
+                                <p>반도체 설비 유지보수 및 장비 S/W 운용 마이크로디그리 과정 수료, 실무 중심의 반도체 설비 자동화 및 정밀 제어 시스템 전문가 교육 이수</p>
+                            </li>
+                            <li>
+                                <strong>Capstone Design (창의적 공학설계)</strong>
+                                <p>고속 주행 로봇의 기구부 설계 및 동역학 해석 기반 모터 제어 알고리즘 구현, 실시간 PID 제어를 통한 주행 안정성 및 극대화된 기동성 확보</p>
+                                <div class="spec-video-box">
+                                    <!-- Local Robot Movement GIF -->
+                                    <img src="robot.gif" alt="Robot Movement Animation" style="width: 100%; height: 100%; object-fit: cover; border-radius: 12px;">
+                                </div>
+                            </li>
+                            <li>
+                                <strong>Python 프로그래밍</strong>
+                                <p>데이터 분석 라이브러리를 활용한 공정 로그 데이터 전처리 및 이상 징후 감지 AI 모델 개발, Gemini API 연동을 통한 지능형 유지보수 에이전트 구축 및 업무 자동화 최적화</p>
+                            </li>
+                            <li>
+                                <strong>PLC 제어 및 자동화</strong>
+                                <p>GX-Works2 기반 PLC 하드웨어 구성 및 메모리 디바이스 설계, 시뮬레이션 활용 제어문(MC/MCR, CJ, CALL) 및 데이터 연산 알고리즘 최적화, PWM 압축기 및 DC 모터 정역전 등 실무형 자동화 프로그램 구현</p>
+                            </li>
+                            <li>
+                                <strong>Windows 프로그래밍 (수료 중)</strong>
+                                <p>C# 기반의 객체지향 프로그래밍(OOP) 및 델리게이트/이벤트 처리 기술 습득, WinForms 환경의 UI 설계 역량을 활용한 실시간 로봇 모니터링 및 복합 시스템 관제 프로그램 개발 프로젝트 진행</p>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tech Stack -->
+        <section id="tech-stack" class="section-padding">
+            <div class="container">
+                <h2 class="section-title" data-animate="fade-up">TECH STACK</h2>
+                <div class="tech-grid">
+                    <div class="tech-card" data-animate="fade-up" data-delay="0.1">
+                        <div class="tech-visual reveal-box">
+                            <img src="https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Control">
+                        </div>
+                        <h3>Material Control</h3>
+                        <p>PLC 기반 가스 유량 정밀 제어 및 웨이퍼 이송 최적화 (Centura Platform)</p>
+                    </div>
+                    <div class="tech-card" data-animate="fade-up" data-delay="0.2">
+                        <div class="tech-visual reveal-box">
+                            <img src="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=800" alt="S/W">
+                        </div>
+                        <h3>Platform S/W</h3>
+                        <p>C# 기반 실시간 장비 관제 및 지능형 로그 분석 시스템 (Endura Platform)</p>
+                    </div>
+                    <div class="tech-card" data-animate="fade-up" data-delay="0.3">
+                        <div class="tech-visual reveal-box">
+                            <img src="https://images.pexels.com/photos/5473950/pexels-photo-5473950.jpeg?auto=compress&cs=tinysrgb&w=800" alt="AI">
+                        </div>
+                        <h3>Reliability AI</h3>
+                        <p>Gemini API 연동 장비 예지 보전(Predictive Maintenance)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects" class="section-padding apple-dark-bg">
+            <div class="container">
+                <h2 class="section-title" data-animate="fade-up">MAJOR PROJECTS</h2>
+                <div class="project-showcase apple-style" data-animate="fade-up">
+                    <div class="project-img-box reveal-box">
+                        <img src="https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Agent">
+                    </div>
+                    <div class="project-text">
+                        <h3>Vibe Coding: AI Maintenance Agent</h3>
+                        <p>AMK 장비 보전 실습 중 가공한 고장 로그 데이터를 AI 에이전트와 연동하여 유지보수 시간을 20% 단축한 혁신적 프로젝트입니다.</p>
+                        <a href="contact.html" class="btn primary-btn">SEND EMAIL</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="section-padding">
+        <div class="container">
+            <div class="footer-logo">APPLIED MATERIALS ENGINEER | LEE SUN-WOO</div>
+            <p>&copy; 2026 Prepared System Architect Candidate. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

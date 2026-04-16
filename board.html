@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Board | AMK System Architect</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .board-header-actions { display: flex; justify-content: flex-end; margin-bottom: 30px; }
+        .board-container { margin-top: 30px; }
+        .post-list { display: flex; flex-direction: column; gap: 20px; }
+        .post-card { background: var(--apple-card-gray); padding: 30px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.05); transition: 0.3s; position: relative; }
+        .post-card:hover { border-color: var(--amk-blue); }
+        .post-meta { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--apple-muted); margin-bottom: 10px; padding-right: 120px; }
+        .post-author { font-weight: 700; color: var(--amk-blue); }
+        .post-content { font-size: 1rem; color: var(--apple-text); white-space: pre-wrap; margin-top: 15px; }
+        .post-empty { text-align: center; color: var(--apple-muted); padding: 60px; background: rgba(255,255,255,0.02); border-radius: 20px; }
+        
+        /* Post Actions (Edit/Delete) */
+        .post-actions { position: absolute; top: 25px; right: 30px; display: flex; gap: 8px; z-index: 10; }
+        .action-btn { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: var(--apple-muted); font-size: 0.65rem; cursor: pointer; transition: 0.3s; padding: 4px 10px; border-radius: 4px; }
+        .action-btn:hover { color: var(--amk-blue); }
+        .delete-btn:hover { color: #ff3b30; }
+
+        .reply-box { margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,255,255,0.05); font-size: 0.9rem; color: var(--apple-muted); }
+        .admin-reply { color: #fff; font-weight: 600; font-size: 0.8rem; background: rgba(0, 76, 151, 0.2); padding: 5px 10px; border-radius: 5px; margin-right: 5px; }
+        
+        /* Form Visibility */
+        #form-wrapper { display: none; margin-bottom: 50px; }
+        .visible { display: block !important; animation: slideDown 0.5s ease; }
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bottom-actions { margin-top: 60px; text-align: center; }
+    </style>
+</head>
+<body class="strict-bw apple-dark-bg">
+    <header>
+        <nav>
+            <div class="logo">AMK ARCHITECT</div>
+            <ul>
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="index.html#profile">ARCHITECT</a></li>
+                <li><a href="board.html" style="color: var(--amk-blue);">BOARD</a></li>
+                <li><a href="contact.html">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="section-padding">
+            <div class="container">
+                <!-- TOP ACTION: HOME BUTTON -->
+                <div class="board-header-actions" data-animate="fade-up">
+                    <a href="index.html" class="btn secondary-btn" id="btn-top-home">홈으로 돌아가기 (Back to Home)</a>
+                </div>
+
+                <div id="form-wrapper" class="contact-card-centered">
+                    <div class="apple-style contact-box-refined">
+                        <h1 class="contact-title" id="form-title">게시글 작성</h1>
+                        <p class="contact-subtitle">의견을 남겨주시면 정성껏 답변해 드립니다.</p>
+                        
+                        <form id="board-form" class="contact-form">
+                            <input type="hidden" id="edit-id" value="">
+                            <div class="form-group">
+                                <label for="board-name">이름 (Name)</label>
+                                <input type="text" id="board-name" placeholder="홍길동" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="board-email">이메일 (Email)</label>
+                                <input type="email" id="board-email" placeholder="example@email.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="board-message">내용 (Message)</label>
+                                <textarea id="board-message" rows="4" placeholder="무엇이든 물어보세요." required></textarea>
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button type="submit" id="submit-btn" class="btn primary-btn full-width">게시글 등록하기</button>
+                                <button type="button" id="cancel-btn" class="btn secondary-btn">취소</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="board-container" data-animate="fade-up">
+                    <h2 class="section-title">자유게시판 리스트</h2>
+                    <div id="post-list" class="post-list">
+                        <!-- 게시글이 여기에 동적으로 추가됩니다 -->
+                        <div class="post-empty">등록된 게시글이 없습니다. 첫 번째 글을 남겨보세요!</div>
+                    </div>
+                </div>
+
+                <!-- BOTTOM ACTION: WRITE BUTTON -->
+                <div class="bottom-actions" data-animate="fade-up">
+                    <button id="toggle-form" class="btn primary-btn" id="btn-bottom-write">+ 글쓰기 (Write)</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Prepared System Architect | Free Board System</p>
+        </div>
+    </footer>
+
+    <script src="board.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const anims = document.querySelectorAll('[data-animate]');
+            anims.forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('is-active');
+                }, 200 * index);
+            });
+        });
+    </script>
+</body>
+</html>
